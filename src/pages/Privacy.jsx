@@ -114,7 +114,7 @@ We aim to respond to all inquiries within 48 hours.`
   ];
 
   return (
-    <div className="min-h-screen bg-secondary-50 py-16">
+    <div className="min-h-screen section-shell py-16">
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -126,7 +126,7 @@ We aim to respond to all inquiries within 48 hours.`
             Last updated: March 15, 2024
           </p>
 
-          <div className="bg-white rounded-lg shadow-md p-8">
+          <div className="card rounded-2xl p-8">
             <div className="space-y-8">
               {sections.map((section, index) => (
                 <motion.div

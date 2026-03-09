@@ -1,3 +1,4 @@
+import { useWallet } from "../../context/WalletContext";
 import { atom, useAtom } from "jotai";
 import { useEffect, useState } from "react";
 import { scenes } from "./Experience";
@@ -10,6 +11,10 @@ export const Overlay = () => {
   const [slide, setSlide] = useAtom(slideAtom);
   const [displaySlide, setDisplaySlide] = useState(slide);
   const [visible, setVisible] = useState(false);
+
+  const { connectWallet, isConnected, shortAccount, isConnecting } =
+    useWallet();
+
   useEffect(() => {
     setTimeout(() => {
       setVisible(true);
@@ -31,12 +36,19 @@ export const Overlay = () => {
           visible ? "" : "opacity-0"
         } transition-opacity duration-1000`}
       >
-        <Link to='/' className="flex items-center justify-center mx-auto mt-8">
-          <svg width="30" height="35" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <circle cx="15" cy="20" r="10" stroke="#0682ff"/>
-              <circle cx="15" cy="20" r="6" stroke="#0682ff" strokeWidth="3"/>
-          </svg>    
-          <span className="text-2xl text-primary-700 font-bold mt-1.5">GoldenCity</span>             
+        <Link to="/" className="flex items-center justify-center mx-auto mt-8">
+          <svg
+            width="30"
+            height="35"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="15" cy="20" r="10" stroke="#0682ff" />
+            <circle cx="15" cy="20" r="6" stroke="#0682ff" strokeWidth="3" />
+          </svg>
+          <span className="text-2xl text-primary-700 font-bold mt-1.5">
+            GoldenCity
+          </span>
         </Link>
         <div className="bg-gradient-to-t from-white/90 pt-20 pb-10 p-4 flex items-center flex-col text-center">
           <h1 className="text-2xl lg:text-5xl font-extrabold">
@@ -71,11 +83,18 @@ export const Overlay = () => {
               <p className="text-xs opacity-80">Valuation</p>
             </div>
           </div>
-          <button className="btn w-full lg:w-1/2 mt-6 flex items-center justify-center text-xl">
+          <button
+            onClick={connectWallet}
+            className="btn w-full lg:w-1/2 mt-6 flex items-center justify-center text-xl pointer-events-auto"
+          >
             <FaWallet className="mr-2" />
-            Invest
+            {isConnected
+              ? shortAccount
+              : isConnecting
+                ? "Connecting..."
+                : "Invest"}
           </button>
-        </div> 
+        </div>
       </div>
     </>
   );

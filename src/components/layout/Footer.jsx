@@ -4,7 +4,7 @@ import { FaDiscord } from 'react-icons/fa';
 
 function Footer() {
   return (
-    <footer className="bg-secondary-900 text-white">
+    <footer className="text-white" style={{ background: 'linear-gradient(180deg, #0f172a 0%, #020617 100%)' }}>
       <div className="container py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Company Info */}
@@ -20,22 +20,22 @@ function Footer() {
             <h3 className="text-lg font-semibold mb-4">Quick Links</h3>
             <ul className="space-y-2">
               <li>
-                <Link to="/properties" className="text-secondary-300 hover:text-white text-sm">
+                <Link to="/properties" className="text-secondary-300 hover:text-white text-sm hover:translate-x-1 inline-block">
                   Properties
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="text-secondary-300 hover:text-white text-sm">
+                <Link to="/about" className="text-secondary-300 hover:text-white text-sm hover:translate-x-1 inline-block">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link to="/faq" className="text-secondary-300 hover:text-white text-sm">
+                <Link to="/faq" className="text-secondary-300 hover:text-white text-sm hover:translate-x-1 inline-block">
                   FAQ
                 </Link>
               </li>
               <li>
-                <Link to="/privacy" className="text-secondary-300 hover:text-white text-sm">
+                <Link to="/privacy" className="text-secondary-300 hover:text-white text-sm hover:translate-x-1 inline-block">
                   Privacy Policy
                 </Link>
               </li>
@@ -65,18 +65,18 @@ function Footer() {
           <div>
             <h3 className="text-lg font-semibold mb-4">Connect With Us</h3>
             <div className="flex space-x-4">
-              <Link to="#" className="text-secondary-300 hover:text-white">
+              <a href="#" className="text-secondary-300 hover:text-white text-sm hover:translate-x-1 inline-block">
                 <FiTwitter size={20} />
-              </Link>
-              <Link to="#" className="text-secondary-300 hover:text-white">
+              </a>
+              <a href="#" className="text-secondary-300 hover:text-white text-sm hover:translate-x-1 inline-block">
                 <FiLinkedin size={20} />
-              </Link>
-              <Link to="#" className="text-secondary-300 hover:text-white">
+              </a>
+              <a href="#" className="text-secondary-300 hover:text-white text-sm hover:translate-x-1 inline-block">
                 <FiGithub size={20} />
-              </Link>
-              <Link to="#" className="text-secondary-300 hover:text-white">
+              </a>
+              <a href="#" className="text-secondary-300 hover:text-white text-sm hover:translate-x-1 inline-block">
                 <FaDiscord size={20} />
-              </Link>
+              </a>
             </div>
           </div>
         </div>
