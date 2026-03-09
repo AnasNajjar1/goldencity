@@ -26,6 +26,7 @@ export function WalletProvider({ children }) {
 
   const connectWallet = useCallback(async () => {
     setError("");
+    localStorage.removeItem("walletDisconnected");
 
     if (!isMetaMaskInstalled) {
       window.open("https://metamask.io/download/", "_blank");
@@ -60,6 +61,8 @@ export function WalletProvider({ children }) {
     setAccount("");
     setChainId("");
     setError("");
+
+    localStorage.setItem("walletDisconnected", "true");
   }, []);
 
   useEffect(() => {
@@ -76,14 +79,18 @@ export function WalletProvider({ children }) {
       window.location.reload();
     };
 
-    window.ethereum
-      .request({ method: "eth_accounts" })
-      .then((accounts) => {
-        if (accounts?.length) {
-          setAccount(accounts[0]);
-        }
-      })
-      .catch(() => {});
+    const disconnected = localStorage.getItem("walletDisconnected");
+
+    if (!disconnected) {
+      window.ethereum
+        .request({ method: "eth_accounts" })
+        .then((accounts) => {
+          if (accounts?.length) {
+            setAccount(accounts[0]);
+          }
+        })
+        .catch(() => {});
+    }
 
     window.ethereum
       .request({ method: "eth_chainId" })

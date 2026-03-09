@@ -50,7 +50,8 @@ function Navbar() {
       }}
     >
       <div className="container">
-        <div className="flex items-center justify-between gap-4 min-h-[72px]">
+        <div className="flex items-center justify-between gap-4 min-h-[72px] flex-nowrap">
+
           {/* Logo */}
           <Link
             to="/"
@@ -66,8 +67,8 @@ function Navbar() {
             </span>
           </Link>
 
-          {/* Navigation (visible from md) */}
-          <div className="hidden md:flex items-center gap-3 lg:gap-6 flex-wrap">
+          {/* Navigation */}
+          <div className="hidden md:flex items-center gap-3 lg:gap-6">
             {navigation.map((item) => (
               <NavLink key={item.name} to={item.href} className={navLinkClass}>
                 {item.name}
@@ -77,6 +78,7 @@ function Navbar() {
 
           {/* Right controls */}
           <div className="hidden md:flex items-center gap-3">
+
             {/* Theme toggle */}
             <button
               onClick={toggleTheme}
@@ -91,18 +93,22 @@ function Navbar() {
 
             {/* Wallet */}
             {isConnected ? (
-              <div className="flex items-center gap-2">
-                <span className="btn-ghost flex items-center px-3">
+              <div className="flex items-center gap-2 shrink-0">
+
+                {/* Wallet address only on large screens */}
+                <span className="btn-ghost hidden lg:flex items-center px-3">
                   <FaWallet className="mr-2 text-primary-600" />
                   {shortAccount}
                 </span>
 
+                {/* Disconnect visible on medium and large */}
                 <button
                   onClick={disconnectWallet}
-                  className="btn hidden lg:inline-flex"
+                  className="btn flex items-center px-3"
                 >
                   Disconnect
                 </button>
+
               </div>
             ) : (
               <button
@@ -124,12 +130,15 @@ function Navbar() {
                 <span className="hidden lg:inline">
                   {isConnecting ? "Connecting..." : "Connect Wallet"}
                 </span>
+
               </button>
             )}
+
           </div>
 
           {/* Mobile controls */}
           <div className="flex items-center gap-2 md:hidden">
+
             <button
               onClick={toggleTheme}
               className="btn-ghost px-3"
@@ -146,13 +155,17 @@ function Navbar() {
             >
               {isOpen ? <FiX size={22} /> : <FiMenu size={22} />}
             </button>
+
           </div>
+
         </div>
 
         {/* Mobile menu */}
         {isOpen && (
           <div className="md:hidden pb-4">
+
             <div className="surface rounded-2xl p-3 space-y-2">
+
               {navigation.map((item) => (
                 <NavLink
                   key={item.name}
@@ -202,7 +215,9 @@ function Navbar() {
                   {isConnecting ? "Connecting..." : "Connect Wallet"}
                 </button>
               )}
+
             </div>
+
           </div>
         )}
       </div>

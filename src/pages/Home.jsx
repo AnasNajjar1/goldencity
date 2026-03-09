@@ -1,6 +1,6 @@
 import { useWallet } from "../context/WalletContext";
 import { useTheme } from "../context/ThemeContext";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -28,10 +28,23 @@ import heroImage from "../assets/hero-real-estate.jpg";
 
 function Home() {
   const [openSections, setOpenSections] = useState({});
+  const [showWalletMessage, setShowWalletMessage] = useState(false);
 
   const { connectWallet, isConnected, shortAccount, isConnecting } =
     useWallet();
   const { isDark } = useTheme();
+
+  useEffect(() => {
+    if (isConnected) {
+      setShowWalletMessage(true);
+
+      const timer = setTimeout(() => {
+        setShowWalletMessage(false);
+      }, 5000);
+
+      return () => clearTimeout(timer);
+    }
+  }, [isConnected]);
 
   const featuredProperties = [
     {
@@ -381,10 +394,11 @@ function Home() {
                 <div className="text-sm text-slate-200">Minimum investment</div>
               </div>
             </motion.div>
-            {isConnected && (
+            {showWalletMessage && (
               <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 className="text-sm text-emerald-300 mt-3"
               >
                 Wallet connected successfully: {shortAccount}
